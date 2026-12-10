@@ -19,11 +19,19 @@ const ContactPage: React.FC = () => {
         formSubject: { en: 'Subject', ar: 'الموضوع' },
         formMessage: { en: 'Message', ar: 'الرسالة' },
         formSubmit: { en: 'Send Message', ar: 'إرسال الرسالة' },
+        formNote: { en: 'This opens your email app with the message ready to send.', ar: 'سيفتح تطبيق البريد لديك والرسالة جاهزة للإرسال.' },
         contactInfo: { en: 'Contact Information', ar: 'معلومات الاتصال' },
         address: { en: 'Salalah, Dhofar Governorate, Oman', ar: 'صلالة، محافظة ظفار، سلطنة عمان' },
-        phone: { en: '', ar: '' },
         email: { en: 'executiveoffice.shc@gmail.com', ar: 'executiveoffice.shc@gmail.com' },
         mapLink: { en: 'View on Google Maps', ar: 'عرض على خرائط جوجل' }
+    };
+
+    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        const field = (name: string) => String(data.get(name) ?? '').trim();
+        const body = `${field('message')}\n\n${field('name')}\n${field('email')}`;
+        window.location.href = `mailto:${content.email[language]}?subject=${encodeURIComponent(field('subject'))}&body=${encodeURIComponent(body)}`;
     };
 
     return (
@@ -40,27 +48,28 @@ const ContactPage: React.FC = () => {
                 <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
                     <div className="bg-sage p-8 rounded-2xl">
                         <h2 className="text-2xl font-bold font-heading text-gray-800 mb-6">{language === 'ar' ? 'أرسل لنا استفسارًا' : 'Send us an inquiry'}</h2>
-                        <form className="space-y-6">
+                        <form className="space-y-6" onSubmit={handleSubmit}>
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">{content.formName[language]}</label>
-                                <input type="text" className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-moss focus:border-moss" />
+                                <input type="text" name="name" required className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-moss focus:border-moss" />
                             </div>
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">{content.formEmail[language]}</label>
-                                <input type="email" className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-moss focus:border-moss" />
+                                <input type="email" name="email" required className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-moss focus:border-moss" />
                             </div>
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">{content.formSubject[language]}</label>
-                                <input type="text" className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-moss focus:border-moss" />
+                                <input type="text" name="subject" required className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-moss focus:border-moss" />
                             </div>
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">{content.formMessage[language]}</label>
-                                <textarea rows={4} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-moss focus:border-moss"></textarea>
+                                <textarea name="message" required rows={4} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-moss focus:border-moss"></textarea>
                             </div>
                             <div>
                                 <button type="submit" className="w-full py-3 px-4 bg-moss text-white font-bold rounded-md hover:bg-opacity-90 transition-colors">
                                     {content.formSubmit[language]}
                                 </button>
+                                <p className="mt-2 text-sm text-gray-600 text-center">{content.formNote[language]}</p>
                             </div>
                         </form>
                     </div>
@@ -71,10 +80,6 @@ const ContactPage: React.FC = () => {
                                 <div className="flex items-start space-x-3 rtl:space-x-reverse">
                                     <svg className="w-6 h-6 text-moss flex-shrink-0 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                                     <span>{content.address[language]}</span>
-                                </div>
-                                <div className="flex items-center space-x-3 rtl:space-x-reverse">
-                                    <svg className="w-6 h-6 text-moss flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
-                                    <span dir="ltr">{content.phone[language]}</span>
                                 </div>
                                 <div className="flex items-center space-x-3 rtl:space-x-reverse">
                                     <svg className="w-6 h-6 text-moss flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>

@@ -61,7 +61,6 @@ export const NAV_LINKS: NavLink[] = [
   { id: 'partners', label: { en: 'Partners', ar: 'الشركاء' } },
   { id: 'resources', label: { en: 'Resources', ar: 'المصادر' } },
   { id: 'about-logo', label: { en: 'About the Logo', ar: 'عن الشعار' } },
-  { id: 'volunteers', label: { en: 'Join Us', ar: 'إنضم إلينا' } },
   { id: 'contact', label: { en: 'Contact', ar: 'اتصل بنا' } },
   { id: 'news', label: { en: 'News', ar: 'الأخبار' } },
 ];

@@ -110,7 +110,7 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
 
     const handleNavClick = (page: string) => {
         if (page === 'news') {
-            window.open('https://x.com/SalHealthCity', '_blank');
+            window.open('https://x.com/SalHealthCity', '_blank', 'noopener,noreferrer');
             return;
         }
         setCurrentPage(page);
@@ -172,7 +172,7 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
                          <img 
                             src="https://i.im.ge/2025/11/10/nnFN90.Logo-design.png" 
                             alt={language === 'ar' ? 'شعار مدينة صلالة الصحية' : 'Salalah Health City Logo'}
-                            className="h-12 w-auto object-contain"
+                            className="h-12 w-auto object-contain rounded-xl"
                         />
                     </div>
 

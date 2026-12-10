@@ -12,7 +12,6 @@ import ContactPage from './pages/ContactPage';
 import AboutLogoPage from './pages/AboutLogoPage';
 import AxisSubPage from './pages/AxisSubPage';
 import LeadersPage from './pages/LeadersPage';
-import VolunteersPage from './pages/VolunteersPage';
 import PartnersPage from './pages/PartnersPage';
 import AccessibilityPanel from './components/AccessibilityPanel';
 
@@ -67,6 +66,10 @@ const App: React.FC = () => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
   }, [language]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [currentPage, activeAxis]);
 
   const handleSetLanguage = useCallback((lang: Language) => {
     setLanguage(lang);
@@ -128,8 +131,6 @@ const App: React.FC = () => {
         return <PartnersPage />;
       case 'resources':
         return <ResourcesPage />;
-      case 'volunteers':
-        return <VolunteersPage />;
       case 'contact':
         return <ContactPage />;
       default:
